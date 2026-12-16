@@ -1,0 +1,14 @@
+name = "trade-volume-gaps"
+description = "A Lean 4 proof of the volume gaps conjecture for trades with repeated blocks"
+license = "Apache-2.0"
+defaultTargets = ["Trade"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Trade"
+globs = ["Trade.+"]
+allowNonModules = true

@@ -1,0 +1,93 @@
+PASS repeated blocks, boundaries, and three invalid volume-five controls
+v=6 k=3 t=1 volume=1  unordered trades=0  with repeated blocks=0
+v=6 k=3 t=1 volume=2  unordered trades=135  with repeated blocks=0
+v=6 k=3 t=1 volume=3  unordered trades=1140  with repeated blocks=120
+t=1  enumerated 1770 nonempty multiset sides
+v=6 k=3 t=2 volume=1  unordered trades=0  with repeated blocks=0
+v=6 k=3 t=2 volume=2  unordered trades=0  with repeated blocks=0
+v=6 k=3 t=2 volume=3  unordered trades=0  with repeated blocks=0
+v=6 k=3 t=2 volume=4  unordered trades=15  with repeated blocks=0
+v=6 k=3 t=2 volume=5  unordered trades=0  with repeated blocks=0
+v=6 k=3 t=2 volume=6  unordered trades=15  with repeated blocks=0
+t=2  enumerated 230229 nonempty multiset sides
+PASS exhaustive multiset checks
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SHA256 Trade.IncidenceBase 85f0ae9a7c538508946a02d89e38059b2cfc9d634e367a2d5397dbae4008bce2
+SHA256 Trade.IntervalCost 88b2ba996ba1686dba333efecd5a0c25a62017efd3be6d9de8cc5aa117ba7408
+SHA256 Trade.WalshBasic 69c71231740c3833e4eba1dedfc0f5251b6e268844bb179be1f039d0e0177a6a
+SHA256 Trade.WalshBinomial 53d4264aa9676225bdb681c5bf598f41ff64ae0755df24ee33aa608eb3e48ee7
+SHA256 Trade.Witness 34b84bbf43f4df63f38217772cc8bf9d4c1b3ff0ac4dcec627a2dc0384707dda
+SHA256 Trade.Assembling 14e4f7ed84ef2bfc070376980987290a12723cc09808f95415e274294e0f485a
+SHA256 Trade.AuditError 73b0709b45b9415220cea1e5f1ddfb0c0b5d5fd19701f6e427f231b07f9617f3
+SHA256 Trade.IncidenceCode b5e933e42ceadcb7af3523e7a800b86f0fe22a3a59fdbbf0f340a5817fbff028
+SHA256 Trade.IncidenceInverse ae88038f69d0077a733c37b756071a9fdd01480992cfbcbbd3ad92caecb3258d
+SHA256 Trade.IncidenceLayers 78c75e6c021dc03aab652366973177d05838c17223a866ff25b2f8a1d790a007
+SHA256 Trade.IncidenceParity 1d708bffb3dcb24649dfc3eceb12ff1bf03861add916cdf2ffb9556c5744ece3
+SHA256 Trade.IncidencePositive ad0c030b7b987ffbcbfecd475b1aff24eaa7b0141771469260803915477796a9
+SHA256 Trade.NatOps 8ce840957c7d2d042bcc57b4d0e89b51dd629f701176239ff36f44511a0f5546
+SHA256 Trade.WalshCosets 318accf30e542c03768f341897e93aac6e42a557550dcdab2544b871ca0856cf
+SHA256 Trade.WalshCut 31f97e222a81ef54818d658b13ebaac48367396c9cc8a674d7a25d68eb601b64
+SHA256 Trade.WalshDrop 2432259d7000d1f8b2e4a5a4d3021c02e080aa1e8a3df275ef7a093521e9de54
+SHA256 Trade.WalshMoments 8be0fb6704c1499424ffcff88884e43267b32cc2c4b67a18a2ebb76ea8ec7774
+SHA256 Trade.WalshReal beaab47b6a9edc931e7f48d9bbb007c68835567358ddc0ad1402f519b4f09e74
+SHA256 Trade.WalshSaturation f3d7c93bdd9b907e0758122a0e930a791429741cbe71f3ef98ffb4c5c9ce3f30
+SHA256 Trade.WalshSigns 96d9c3a0680df34e0fdd67c13b36417a1f13da305ab1337b7010988573772d0e
+SHA256 Trade.AuditOptimal 53befce585e98397ac5ae2315d207e2fff4eac8ca92479f7169082e2837805bc
+SHA256 Trade.Collision 0acfb88e5a69bda2c8e5383fc0d072d400024f87e37568da2a1639562bc22215
+SHA256 Trade.FaceChart b42fcf059d8fc28150b60375ed75eea6c3c8bbceeb70db7589e0d94abb640211
+SHA256 Trade.IncidenceCost 62ed28c017c5d2577d4ea89e4077ab20b58e5126d5ca67b7709acee2490fcf5e
+SHA256 Trade.IncidenceExtremes 6292ee8e8d17f91bf4c514ce838ebbbd2ddf2127de2c733bd2099f0b0b4aa45a
+SHA256 Trade.IncidenceGrid 7e1831a7b5d7ab1b7bdc2766f5abb1533b8496b6e005e4167400f015fe09703e
+SHA256 Trade.WalshDescent a28a93aa2506ef0dbd0a39fe7dc7858fdf3c9942f719288ca66551d510eeb958
+SHA256 Trade.WalshMajority 98a6b6579b9a8ce5bd764787141f242efb3cee9d209156dc8187995d5e6f1114
+SHA256 Trade.WalshMetric 03cfeaba6dded03564ca6dc61c927bd20ad3502b0ba9fdb41aaee736b3b3aab7
+SHA256 Trade.CollisionMass c02daaf2ded6ff0c5a8efe1ccce83a01c238d05a26eb41e6d88529cd018fc0a1
+SHA256 Trade.IncidenceMeet 7117e8fe137de511bec65ef09cc253b028e1ca81d550ee7c45a15d3f3b5b1b44
+SHA256 Trade.IncidenceReach dbaa53b31e1ac0c58fa00f2481ad3ee8d0e126fa117452736800dc9690659b53
+SHA256 Trade.OperatorAudit 68ba061d1dfb47d014816de6b1daba51fe39c613b1a75903f097092eac0f81f0
+SHA256 Trade.WalshFlat 46c50e0e406ed5d070016a8111aae15fbbbc5fe3807a4d6926a923de100eb6fa
+SHA256 Trade.WalshPairs c1346535b62238a5ea7bb9b8f8473fe78d0a5447ad2f4f8d6281b565a414b51c
+SHA256 Trade.CollisionDual d85a029067bf35456e774ed3db2dab5ab53637bf22abc1bd80bf14bd317cc853
+SHA256 Trade.CollisionLimit f2b9d23a08ce950d4abc6799b9bdd07da7a88b40da9f5f74e42e0b599b8e2941
+SHA256 Trade.IncidenceChart aa9a2c77ce9c887b027941058256364b83f2730c704ebe0dfe41c08c4a6d07cf
+SHA256 Trade.WalshCentre 61d5bdc073c7765919f7b95e8e3218cd7e1c29373ad181b586f7af162cb61b36
+SHA256 Trade.WalshSlice 57cf77af556a50196ec22119c8bdb1ac4dc82d7085b3e74a8ccb108639af20bc
+SHA256 Trade.WalshTriangles dfc8b0e10d5bde480a53fafc4f099bda9481ebb89a7bac72f8088945e8df528f
+SHA256 Trade.CollisionRecovery 2338c71255bf6b4db936bbcb7d94ea7ea2d0a099b74330d9242d37175190776d
+SHA256 Trade.WalshNoCentre 018e6901866292bd7e2e3f01bb064019a94623126cee504148f14ea388218f6e
+SHA256 Trade.SparsityBase 8ea4a608fcd5ddeee48908940a95d8f91446d3f105b34d878b1439343cd239a0
+SHA256 Trade.SparseProbe 607c104127599c52cbc507f09c06c3d3b4180a964db039039844f6a8fda035a0
+SHA256 Trade.EqualSlices c245edec6aa6fa23009354b8b36344608e35dc852d37a66777e2759bf5b9f39e
+SHA256 Trade.TradeWalsh 16e693e50ca24e9405d42e65eacaf462d902fa97e652de047c316286ff3286e1
+SHA256 Trade.TradeReduction 4030b79384ebcf60bd092cca8b36b5b68e68f819338a00cdf7bad67295bc0bcb
+SHA256 Trade.WalshClasses a88e77ab5547159136f5d53cbadc3bb3b51af761f2015b53ff78dc4e73548163
+SHA256 Trade.BinaryPush 9544c818c7a75ca6928ac473488ebfc666ddadaf1bf4c5e98a9c8bafdd29d401
+SHA256 Trade.WalshSmall 6ce41747c53243b7146af7062a2f38f3cc261eba0ef09a67fad2baf8a2f89c08
+SHA256 Trade.TradeTransfer d85c807557b11f11ecb2510c088eb4a72013691a239476d6c99d0670bcc45c5a
+SHA256 Trade.WalshClassification 8d401138ed8fd17014582643c12fb2d61def9fef116891205ec87372df7bf0ac
+'BinaryWalsh.grid_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryWalsh.integer_fourier_norm_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 Trade.FixedTrade 5c9d4b35c9f93c9f3dd2b9c22008c597891d0b5ba3504f2c0af710429ac1f9a6
+SHA256 Trade.IncidenceSpectrum 177c411acd57a9d9772e6d93ca553fc50a9e148ed46e314dfb0fea5b6712b35a
+SHA256 Trade.IncidenceFamily 7ad8dea678a4899f223e3f8f2251baeddd7392c0d9c251750a171f6067c102cb
+SHA256 Trade.TradeExistence 1e6837928f9e73b13342c4ff74e54bc6c46e953536ef868572492769032b969e
+SHA256 Trade.ChartTrade bcb574550ecc36fcf4321a2d389112ef49578d4daf4bbd3f1c7b48fcda1b8efd
+'ChartTrade.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 Trade.TradeGap 7f39811b2b59e043cb49f30b81f20c1874ca3525d41fecb3929b60cb69aab9ed
+'BinaryWalsh.paper_fixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryWalsh.fixed_trade_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 Trade.TradeContract f32199a4926083ccc0b31f215e0a90430e37a72eee8f5e8e767696c5e5242c13
+'TradeContract.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA256 Trade.TradeMultisetAudit 3ae6ca3f30fa5d9b0270ea8833999217a918b36c6062e445aa45112b069c4a60
+'TradeMultisetAudit.copies_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TradeMultisetAudit.toMultiset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TradeMultisetAudit.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TradeMultisetAudit.viaContract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TradeMultisetAudit.viaChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Starting kernel replay of Trade.TradeContract and its imports
+Starting kernel replay of Trade.ChartTrade and its imports
+Starting kernel replay of Trade.TradeMultisetAudit and its imports
+PASS --fresh Trade.TradeMultisetAudit
+PASS --fresh Trade.ChartTrade
+PASS --fresh Trade.TradeContract
+PASS 61 modules, 498 axiom reports, 3 kernel replays

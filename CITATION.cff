@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "Cite this repository for the Lean formalization. Cite the references for the problem statement and its history."
+title: "Trade volume gaps: A Lean 4 proof for trades with repeated blocks"
+type: software
+authors:
+  - name: "The Trade Volume Gaps contributors"
+license: Apache-2.0
+keywords:
+  - combinatorial design theory
+  - trades
+  - repeated blocks
+  - Walsh transform
+  - Fourier analysis
+  - Lean 4
+references:
+  - type: article
+    title: "On the non-existence of some Steiner t-(v,k) trades of certain volumes"
+    authors:
+      - family-names: Asgari
+        given-names: Mehri
+      - family-names: Soltankhah
+        given-names: Nasrin
+    year: 2008
+    url: "https://arxiv.org/abs/0806.1390"
+  - type: article
+    title: "On the volumes and affine types of trades"
+    authors:
+      - family-names: Ghorbani
+        given-names: E.
+      - family-names: Kamali
+        given-names: S.
+      - family-names: Khosrovshahi
+        given-names: G. B.
+      - family-names: Krotov
+        given-names: D. S.
+    journal: "The Electronic Journal of Combinatorics"
+    year: 2020
+    volume: 27
+    issue: 1
+    doi: "10.37236/8367"

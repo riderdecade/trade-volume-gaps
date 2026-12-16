@@ -1,0 +1,58 @@
+# 允许重复区组的体积间隙猜想
+
+**本仓库用 Lean 4 证明了允许重复区组时的全部体积间隙。** 若非空 trade 的体积 $s<2^{t+1}$，则差值 $2^{t+1}-s$ 必为 2 的幂。
+
+[English](README.md) · [数学证明导读](docs/proof.md) · [原题逐项核对](docs/fidelity.md) · [复验说明](docs/verification.md)
+
+## 原题
+
+固定 $v>k>t>0$。在同一个 $v$ 元点集上，取由 $k$ 元子集组成的两个多重集 $A,B$。一个区组可以在同侧出现多次，两侧支撑不交。要求每个恰有 $t$ 个点的集合在两侧被包含的次数相同，每个副本都要计入。这样的组合称为 $t$-$(v,k)$ trade。两侧的区组总数相等，称为体积 $s=|A|=|B|$。
+
+猜想断言，对每个 $i=0,\ldots,t-1$，都不存在满足下式的体积。
+
+$$
+2^{t+1}-2^{t-i}<s<2^{t+1}-2^{t-i-1}.
+$$
+
+例如 $t=3$ 时，从 8 到 15 只剩下 8、12、14、15 四个候选值。排除结论对每个固定地集成立。若要实现每个候选值，可能需要扩大地集。
+
+### 一个有重复区组的例子
+
+用 $123$ 表示区组 $\{1,2,3\}$。取 $t=1,k=3,v=6$，令
+
+$$
+A=[123,123,456],\qquad B=[124,235,136].
+$$
+
+两侧各点出现次数都是 $(2,2,2,1,1,1)$，体积为 3。删掉第二个 $123$ 后平衡就会被破坏。[示例程序](scripts/check_trades.py)还展示了怎样把它变成 $t=2$、体积为 6 的有重例子。
+
+## 本地验证
+
+安装 [elan](https://lean-lang.org/install/)、Git 和 Python 3.10 或更新版。仓库已固定 Lean 和 Mathlib 4.36.0。首次安装依赖需要联网。在仓库根目录执行
+
+```sh
+python scripts/verify.py --cache
+lake build
+lake env leanchecker --verbose --fresh Trade.TradeMultisetAudit
+```
+
+若要重新编译全部本地源码、核对公理依赖、运行有限算例，并分别从空环境重放三个入口，再运行
+
+```sh
+lake env python scripts/verify.py
+```
+
+可单独运行 `python scripts/check_trades.py` 查看小规模对照。一般性结论由 Lean 证明。
+
+## 阅读路线
+
+1. [原题陈述](Trade/TradeMultisetAudit.lean#L60)直接使用多重集和两个严格不等式。[`viaContract` 和 `viaChart`](Trade/TradeMultisetAudit.lean#L78) 分别推出这一陈述。
+2. [位向量编码](Trade/TradeContract.lean#L9)和[按区组大小分层的关联计数](Trade/ChartTrade.lean#L57)给出两条归约。两条归约共用 [Walsh 分类定理](Trade/WalshClassification.lean#L27)。
+3. 将两侧重数之差除以 $2^{t+1}$，所得函数的 Walsh 系数均为整数，绝对值之和为 $s/2^t$。分类定理把小于 2 的正值限制在 $2-2^{-j}$。结合体积的整性即可排除全部禁止区间。
+4. [可变地集的体积谱](Trade/TradeGap.lean#L60)还给出了允许改变地集时的反向构造。
+
+## 文献与范围
+
+[Asgari 与 Soltankhah 第 1–2 页](https://arxiv.org/pdf/0806.1390#page=1)给出了允许重复的定义，并重述了 Mahmoodian 与 Soltankhah 的猜想。[Ghorbani 等 2020 年论文第 2 页](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v27i1p29/pdf/#page=2)区分了有重和无重版本。既有工作与本仓库结论的关系见[题意核对](docs/fidelity.md)。本仓库不声明全球首发或已经通过外部同行评审。
+
+代码和文档采用 [Apache-2.0](LICENSE) 许可证。另见[引用信息](CITATION.cff)和[贡献说明](CONTRIBUTING.md)。
