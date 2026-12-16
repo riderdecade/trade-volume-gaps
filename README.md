@@ -1,23 +1,26 @@
 # Trade volume gaps
 
-**A Lean 4 proof of the gaps conjecture for trades with repeated blocks.** If a nonempty trade has volume $s<2^{t+1}$, its deficit $2^{t+1}-s$ is a power of two.
+**A Lean 4 proof of the gaps conjecture for trades with repeated blocks.** If a nonempty trade has volume $s \lt 2^{t+1}$, its deficit $2^{t+1}-s$ is a power of two.
 
 [中文说明](README.zh-CN.md) · [Proof guide](docs/proof.md) · [Statement audit](docs/fidelity.md) · [Verification](docs/verification.md)
 
 ## The conjecture
 
-Fix $v>k>t>0$. A $t$-$(v,k)$ trade consists of two multisets $A,B$ of $k$-element subsets of the same $v$ points. No block appears on both sides. Every $t$-element set is contained in equally many block copies on the two sides. The common size $s=|A|=|B|$ is the **volume**.
+Fix $v \gt k \gt t \gt 0$. A $t\text{-}(v,k)$ trade consists of two multisets $A,B$ of $k$-element subsets of the same $v$ points. No block appears on both sides.
 
-For every such trade, the following open intervals contain no possible volume.
+Every $t$-element set is contained in equally many block copies on the two sides. The common size $s=|A|=|B|$ is the **volume**.
 
-$$
-\boxed{\quad 2^{t+1}-2^{t-i}<s<2^{t+1}-2^{t-i-1}\quad}
-\qquad i=0,\ldots,t-1.
-$$
+For each $i = 0,\ldots,t-1$, no trade can have a volume in the following open interval.
 
-Equivalently, if $2^t<s<2^{t+1}$ then $s=2^{t+1}-2^j$ for some $0\le j<t$.
+```math
+2^{t+1} - 2^{t-i} \lt s \lt 2^{t+1} - 2^{t-i-1}.
+```
 
-| $t$ | Candidate volumes from $2^t$ up to $2^{t+1}-1$ | Excluded integers in that range |
+Equivalently, if $2^t \lt s \lt 2^{t+1}$ then $s=2^{t+1}-2^j$ for some $0\le j \lt t$.
+
+The table covers the integers from $2^t$ through $2^{t+1}-1$.
+
+| $t$ | Candidate volumes | Excluded volumes |
 |---:|---|---|
 | 2 | 4, 6, 7 | 5 |
 | 3 | 8, 12, 14, 15 | 9–11, 13 |
@@ -27,11 +30,11 @@ The exclusions hold for every fixed ground set. Realizing all candidates can req
 
 ### Why multiplicity matters
 
-Write $123$ for the block $\{1,2,3\}$. The following two sides form a trade for $t=1$, $k=3$, $v=6$.
+Write $123$ for the block $\lbrace 1,2,3\rbrace$. The following two sides form a trade for $t=1$, $k=3$, $v=6$.
 
-$$
-A=[123,123,456],\qquad B=[124,235,136].
-$$
+```math
+A = [123,123,456], \quad B = [124,235,136].
+```
 
 They both give the point counts $(2,2,2,1,1,1)$ and have volume 3. Dropping the second copy of $123$ breaks the equality. The [example script](scripts/check_trades.py) also turns this pair into a repeated-block trade of volume 6 at $t=2$.
 

@@ -8,11 +8,11 @@ Asgari and Soltankhah explicitly allow repeated blocks in their [definition on p
 
 Fix a ground set of $v$ points and two multisets $A,B$ of $k$-element blocks. A block may occur arbitrarily often on one side. The two sides have disjoint supports. For each $t$-element set $E$, the number of blocks containing $E$, counted with multiplicity, is the same on both sides. The volume $s$ is the common number of block copies on either side.
 
-For example, with $t=1$, $k=3$ and $v=6$, write $123$ for the block $\{1,2,3\}$. Consider
+For example, with $t=1$, $k=3$ and $v=6$, write $123$ for the block $\lbrace 1,2,3\rbrace$. Consider
 
-$$
-A=[123,123,456], \qquad B=[124,235,136].
-$$
+```math
+A = [123,123,456], \quad B = [124,235,136].
+```
 
 Both sides give point counts $(2,2,2,1,1,1)$ and have volume 3. Removing the second copy of $123$ breaks the balance. The volume lies at the upper endpoint of the open interval $(2,3)$.
 
@@ -25,15 +25,15 @@ Both sides give point counts $(2,2,2,1,1,1)$ and have volume 3. Removing the sec
 
 ## Which volumes are excluded?
 
-For every $0\le i<t$ the conjecture rules out
+For every $0\le i \lt t$ the conjecture rules out
 
-$$
-2^{t+1}-2^{t-i}<s<2^{t+1}-2^{t-i-1}.
-$$
+```math
+2^{t+1} - 2^{t-i} \lt s \lt 2^{t+1} - 2^{t-i-1}.
+```
 
-[`TradeMultisetAudit.Intervals`](../Trade/TradeMultisetAudit.lean#L60) uses these strict inequalities verbatim. It quantifies over all natural $v,k,t$ with $t<k$, covering the usual $v>k>t>0$. The condition $i<t$ ensures that both exponents are nonnegative.
+[`TradeMultisetAudit.Intervals`](../Trade/TradeMultisetAudit.lean#L60) uses these strict inequalities verbatim. It quantifies over all natural $v,k,t$ with $t \lt k$, covering the usual $v \gt k \gt t \gt 0$. The condition $i \lt t$ ensures that both exponents are nonnegative.
 
-[`TradeContract.gaps`](../Trade/TradeContract.lean#L9) and [`ChartTrade.gaps`](../Trade/ChartTrade.lean#L57) each show that if $2^t<s<2^{t+1}$, then $s+2^j=2^{t+1}$ for some $j<t$. The [`excluded` lemma](../Trade/TradeMultisetAudit.lean#L64) turns this into the interval statement. Either $j\ge t-i$, putting $s$ at or below the left endpoint, or $j\le t-i-1$, putting it at or above the right endpoint. [`viaContract` and `viaChart`](../Trade/TradeMultisetAudit.lean#L78) both prove `Intervals`. They share the Walsh classification described in the [proof guide](proof.md).
+[`TradeContract.gaps`](../Trade/TradeContract.lean#L9) and [`ChartTrade.gaps`](../Trade/ChartTrade.lean#L57) each show that if $2^t \lt s \lt 2^{t+1}$, then $s+2^j=2^{t+1}$ for some $j \lt t$. The [`excluded` lemma](../Trade/TradeMultisetAudit.lean#L64) turns this into the interval statement. Either $j\ge t-i$, putting $s$ at or below the left endpoint, or $j\le t-i-1$, putting it at or above the right endpoint. [`viaContract` and `viaChart`](../Trade/TradeMultisetAudit.lean#L78) both prove `Intervals`. They share the Walsh classification described in the [proof guide](proof.md).
 
 ## Scope and earlier results
 
