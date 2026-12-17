@@ -1,6 +1,8 @@
 # 允许重复区组的体积间隙猜想
 
-**本仓库用 Lean 4 证明了允许重复区组时的全部体积间隙。** 若非空 trade 的体积 $s \lt 2^{t+1}$，则差值 $2^{t+1}-s$ 必为 2 的幂。
+**Jason Gray 已在 [2026 年 11 月的预印本](https://doi.org/10.5281/zenodo.24600982)中解决了允许重复区组的体积间隙猜想。** 在本仓库发布之前，他也已[公开了 Lean 4 证明](https://github.com/lefttosolve2/open-math-agents/issues/111378)。
+
+本仓库给出该结论的另一份 Lean 4 证明。若非空 trade 的体积 $s \lt 2^{t+1}$，则差值 $2^{t+1}-s$ 必为 2 的幂。
 
 [English](README.md) · [数学证明导读](docs/proof.md) · [原题逐项核对](docs/fidelity.md) · [复验说明](docs/verification.md)
 
@@ -53,8 +55,13 @@ lake env python scripts/verify.py
 3. 将两侧重数之差除以 $2^{t+1}$，所得函数的 Walsh 系数均为整数，绝对值之和为 $s/2^t$。分类定理把小于 2 的正值限制在 $2-2^{-j}$。结合体积的整性即可排除全部禁止区间。
 4. [可变地集的体积谱](Trade/TradeGap.lean#L60)还给出了允许改变地集时的反向构造。
 
-## 文献与范围
+## 相关工作与证明范围
 
-[Asgari 与 Soltankhah 第 1–2 页](https://arxiv.org/pdf/0806.1390#page=1)给出了允许重复的定义，并重述了 Mahmoodian 与 Soltankhah 的猜想。[Ghorbani 等 2020 年论文第 2 页](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v27i1p29/pdf/#page=2)区分了有重和无重版本。既有工作与本仓库结论的关系见[题意核对](docs/fidelity.md)。本仓库不声明全球首发或已经通过外部同行评审。
+[Asgari 与 Soltankhah 第 1–2 页](https://arxiv.org/pdf/0806.1390#page=1)给出了允许重复的定义，并重述了 Mahmoodian 与 Soltankhah 的猜想。[Ghorbani 等 2020 年论文第 2 页](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v27i1p29/pdf/#page=2)区分了有重和无重版本。
+
+- **Jason Gray**，[《The gaps conjecture for trades with repeated blocks》](https://doi.org/10.5281/zenodo.24600982)，Zenodo，2026 年 11 月 27 日。Gray 确定了允许区组以任意重数出现时，小于 $2^{t+1}$ 的全部可实现正体积。2026 年 11 月 29 日（UTC），他公开了 [Lean 4 证明及验证日志](https://github.com/lefttosolve2/open-math-agents/issues/111378#issuecomment-7261775465)，其中也涵盖区组大小固定的情形。
+- **A. V. Blinkova**，[《On Gaps in the Volume Spectrum of Combinatorial Trades with Repeated Blocks》](https://doi.org/10.5281/zenodo.25166650)，Zenodo，2026 年 12 月 13 日。这篇俄文预印本也研究了允许重复区组的情形。
+
+感谢 Jason Gray [提醒我们补充引用他的工作](https://github.com/riderdecade/trade-volume-gaps/issues/1)。本仓库不主张该数学结论或其 Lean 形式化的首发优先权。[题意核对](docs/fidelity.md)对照了本仓库的 Lean 定义与原始文献。本项目尚未经过外部同行评审。
 
 代码和文档采用 [Apache-2.0](LICENSE) 许可证。另见[引用信息](CITATION.cff)和[贡献说明](CONTRIBUTING.md)。

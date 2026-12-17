@@ -1,6 +1,8 @@
 # Trade volume gaps
 
-**A Lean 4 proof of the gaps conjecture for trades with repeated blocks.** If a nonempty trade has volume $s \lt 2^{t+1}$, its deficit $2^{t+1}-s$ is a power of two.
+**Jason Gray solved the gaps conjecture for trades with repeated blocks** in his [November 2026 preprint](https://doi.org/10.5281/zenodo.24600982). He also [published a Lean 4 proof](https://github.com/lefttosolve2/open-math-agents/issues/111378) before this repository appeared.
+
+This repository gives another Lean 4 proof of the same result. If a nonempty trade has volume $s \lt 2^{t+1}$, its deficit $2^{t+1}-s$ is a power of two.
 
 [中文说明](README.zh-CN.md) · [Proof guide](docs/proof.md) · [Statement audit](docs/fidelity.md) · [Verification](docs/verification.md)
 
@@ -63,8 +65,13 @@ The signed difference of the two multiplicity functions has vanishing low-order 
 | [`BinaryWalsh.grid_gap`](Trade/WalshClassification.lean#L27) | The shared classification of masses |
 | [`BinaryWalsh.fixed_trade_spectrum`](Trade/TradeGap.lean#L60) | Characterization when the ground set may vary |
 
-## Sources and scope
+## Related work and scope
 
-[Asgari and Soltankhah, pp. 1–2](https://arxiv.org/pdf/0806.1390#page=1) state the multiplicity convention and the conjecture attributed to Mahmoodian and Soltankhah. [Ghorbani, Kamali, Khosrovshahi and Krotov, p. 2](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v27i1p29/pdf/#page=2) distinguish the simple and repeated-block cases. The [statement audit](docs/fidelity.md) compares the Lean hypotheses with those sources and identifies earlier results. This project makes no claim of publication priority or external peer review.
+[Asgari and Soltankhah, pp. 1–2](https://arxiv.org/pdf/0806.1390#page=1) state the multiplicity convention and the conjecture attributed to Mahmoodian and Soltankhah. [Ghorbani, Kamali, Khosrovshahi and Krotov, p. 2](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v27i1p29/pdf/#page=2) distinguish the simple and repeated-block cases.
+
+- **Jason Gray**, [*The gaps conjecture for trades with repeated blocks*](https://doi.org/10.5281/zenodo.24600982), Zenodo, 27 November 2026. Gray determined all positive volumes below $2^{t+1}$ with arbitrary block multiplicities. On 29 November 2026 (UTC), he shared his [Lean 4 proof and verification logs](https://github.com/lefttosolve2/open-math-agents/issues/111378#issuecomment-7261775465), including the fixed-block-size case.
+- **A. V. Blinkova**, [*On Gaps in the Volume Spectrum of Combinatorial Trades with Repeated Blocks*](https://doi.org/10.5281/zenodo.25166650), Zenodo, 13 December 2026. This Russian-language preprint also studies the repeated-block case.
+
+We thank Jason Gray for [bringing his work to our attention](https://github.com/riderdecade/trade-volume-gaps/issues/1). We claim no priority for the mathematical result or its Lean formalization. The [statement audit](docs/fidelity.md) compares our Lean definitions with the literature. This project has not undergone external peer review.
 
 Code and documentation are available under [Apache-2.0](LICENSE). See [citation metadata](CITATION.cff) and [contributing guidelines](CONTRIBUTING.md).

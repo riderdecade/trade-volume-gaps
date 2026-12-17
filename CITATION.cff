@@ -38,3 +38,19 @@ references:
     volume: 27
     issue: 1
     doi: "10.37236/8367"
+  - type: article
+    title: "The gaps conjecture for trades with repeated blocks"
+    authors:
+      - family-names: Gray
+        given-names: Jason
+    year: 2026
+    doi: "10.5281/zenodo.24600982"
+    notes: "Zenodo preprint, 27 November 2026. Lean 4 proof shared at https://github.com/lefttosolve2/open-math-agents/issues/111378"
+  - type: article
+    title: "On Gaps in the Volume Spectrum of Combinatorial Trades with Repeated Blocks"
+    authors:
+      - family-names: Blinkova
+        given-names: A. V.
+    year: 2026
+    doi: "10.5281/zenodo.25166650"
+    notes: "Zenodo preprint, 13 December 2026. In Russian."
